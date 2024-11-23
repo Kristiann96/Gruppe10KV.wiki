@@ -17,6 +17,23 @@ Velkommen til wikien for Gruppe 10 sitt Kartverket innmeldingssystem! Dette er e
 - Delegering av saker mellom saksbehandlere
 
 ---
+## Design Patterns
+Prosjektet implementerer følgende arkitekturmønstre:
+
+### Hovedmønstre
+- **MVC Pattern**: Separasjon av Model-View-Controller
+- **Repository Pattern**: Abstraherer datapersistens
+(- **Service Layer Pattern**: Koordinerer forretningslogikk)
+- **Dependency Injection**: Løs kobling mellom komponenter
+
+### Navnekonvensjoner
+- Funksjon-først navngiving
+- Konsekvente suffikser:
+ - Controllers: `[Funksjon]Controller`
+ - ViewModels: `[Funksjon]ViewModel`
+ - Views: Matcher controller-action navn
+
+---
 ## Teknisk Stack
 
 ### Backend
