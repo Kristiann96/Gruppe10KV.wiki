@@ -1,4 +1,4 @@
-Velkommen wiki for Gruppe 10 sitt Kartverket innmeldingssystem! Dette er et webbasert system for innmelding og behandling av kartfeil for Kartverket. Her finner du detaljert dokumentasjon om systemets funksjonalitet, teknisk arkitektur og oppsettsinstruksjoner.
+Velkommen til Gruppe 10's wiki for Kartverket innmeldingssystem! Dette er et webbasert system for innmelding og behandling av kartfeil for Kartverket. Her finner du detaljert dokumentasjon om systemets funksjonalitet, teknisk arkitektur og oppsettsinstruksjoner.
 
 ---
 ## Systemfunksjoner
