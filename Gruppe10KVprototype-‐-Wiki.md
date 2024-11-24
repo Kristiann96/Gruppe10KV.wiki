@@ -1,16 +1,25 @@
-Velkommen til Gruppe 10's wiki for Kartverket innmeldingssystem! Dette er et webbasert system for innmelding og behandling av kartfeil for Kartverket. Her finner du detaljert dokumentasjon om systemets funksjonalitet, teknisk arkitektur og oppsettsinstruksjoner.
+Velkommen til Gruppe 10's wiki for Kartverket innmeldingssystem! Dette er et webbasert system for innmelding og behandling av kartfeil for Kartverket. Her finner du detaljert dokumentasjon om systemets funksjonalitet, teknisk arkitektur og instruksjoner for oppsett.
+
+## Table of Contents
+1. [Systemfunksjonalitet](#systemfunksjonalitet)
+2. [Teknisk Arkitektur](#teknisk-arkitektur)
+3. [Brukerroller og Sikkerhet](#brukerroller-og-sikkerhet)
+4. [Utvikling og Oppsett](#utvikling-og-oppsett)
+5. [API og Integrasjoner](#api-og-integrasjoner)
+6. [Databasestruktur](#databasestruktur)
+7. [Prosjekthåndtering](#prosjekthåndtering)
 
 ---
 ## Systemfunksjoner
 
-### For innmeldere
+### Kjernefunksjoner for innmeldere
 - Registrering av kartfeil med presis geografisk markering
 - GPS-basert innmelding av feil i felt
 - Bidrag til kvalitetssikring gjennom verifisering av eksisterende innmeldinger
 - Oppfølging av egne innmeldinger med statusinnsikt
 - Mulighet for både registrerte brukere og gjesteinnmeldinger
 
-### For saksbehandlere
+### Kjernefunksjoner for saksbehandlere
 - Oversikt over alle innmeldinger med filtrering og søk
 - Kartvisning av innmeldte feil med kommuneinformasjon
 - Prioritering og statusoppdatering av saker
