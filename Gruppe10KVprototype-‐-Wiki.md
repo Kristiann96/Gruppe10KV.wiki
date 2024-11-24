@@ -1,4 +1,4 @@
-Velkommen til wikien for Gruppe 10 sitt Kartverket innmeldingssystem! Dette er et webbasert system for innmelding og behandling av kartfeil for Kartverket. Her finner du detaljert dokumentasjon om systemets funksjonalitet, teknisk arkitektur og oppsettsinstruksjoner.
+Velkommen wiki for Gruppe 10 sitt Kartverket innmeldingssystem! Dette er et webbasert system for innmelding og behandling av kartfeil for Kartverket. Her finner du detaljert dokumentasjon om systemets funksjonalitet, teknisk arkitektur og oppsettsinstruksjoner.
 
 ---
 ## Systemfunksjoner
@@ -15,6 +15,33 @@ Velkommen til wikien for Gruppe 10 sitt Kartverket innmeldingssystem! Dette er e
 - Kartvisning av innmeldte feil med kommuneinformasjon
 - Prioritering og statusoppdatering av saker
 - Delegering av saker mellom saksbehandlere
+
+---
+## Brukerroller og Tilgang
+
+### Rollestruktur
+Systemet har to hovedroller implementert via ASP.NET Identity:
+- Innmelder (`UserRoles.Innmelder`)
+- Saksbehandler (`UserRoles.Saksbehandler`)
+
+### Innmelder
+Tilgang til:
+- Registrere nye kartfeil med geografisk markering
+- GPS-basert kartfeilregistrering
+- Se og oppdatere egne innmeldinger
+- Bidra med verifisering av andre innmeldinger
+
+### Saksbehandler
+Tilgang til:
+- Full oversikt over alle innmeldinger
+- Kartvisning av innmeldte feil
+- Endre status og prioritet på saker
+- Tildele saker til andre saksbehandlere
+
+### Gjestebruker (Uautentisert)
+Begrenset tilgang til:
+- Registrere nye kartfeil med geografisk markering
+- GPS-basert kartfeilregistrering
 
 ---
 ## Design Patterns
@@ -130,6 +157,20 @@ ASP.NET Identity-skjema med custom tabellnavn:
 - UserClaims - PersonId-claims
 
 ---
+### Databaseoppsett
+
+#### Hoveddatabase (Dapper)
+Krever tilgang til MariaDB instans:
+- Kontakt prosjektgruppe for SSH-nøkkel
+- Konfigurer connection string i appsettings.json
+- Databasen er live
+
+#### Identity Database (Entity Framework)
+Krever følgende oppsett:
+- Konfigurer connection string i appsettings.json
+- Kjør EF migrasjoner med: dotnet ef database update
+
+---
 ## Autentisering/Autorisering
 
 #### Autentisering
@@ -193,6 +234,13 @@ services:
 4. Start Docker container
 5. Bygg og kjør applikasjonen
 
+### Mergeprosess
+1. Opprett feature branch fra main
+2. Commit endringer med beskrivende meldinger
+3. Push branch og opprett Pull Request
+4. Gjennomfør code review
+5. Merge til main etter godkjenning
+
 ### Miljøvariabler
 Følgende variabler må konfigureres i appsettings.json:
 - MariaDbConnection_kartverket: Connection string til hoveddatabase
@@ -241,25 +289,7 @@ Følgende variabler må konfigureres i appsettings.json:
  - Hovedkartlag i applikasjonen
 
 ---
-## Brukerroller og Tilgang
-
-### Rolletyper
-1. **Gjestebruker (Uautentisert)**
-   - Registrere nye kartfeil
-   - GPS-basert kartfeilregistrering
-
-2. **Innmelder**
-   - Alle gjestebrukerfunksjoner
-   - Se og oppdatere egne innmeldinger
-   - Verifisere andre innmeldinger
-
-3. **Saksbehandler**
-   - Full oversikt over innmeldinger
-   - Kartvisning av alle feil
-   - Status- og prioritetshåndtering
-   - Saksfordeling
-
-### Interne Endepunkter
+## Interne Endepunkter
 
 #### Innmelder
 - Kartfeilregistrering
@@ -279,21 +309,47 @@ Følgende variabler må konfigureres i appsettings.json:
 ---
 ## Sikkerhet og Autentisering
 
-### Autentisering
-- ASP.NET Core Identity for brukeradministrasjon
 - To brukerroller: Innmelder og Saksbehandler
+- Passordkrav for bruker:
+ - Minimum 6 tegn
+ - Krever tall 
+ - Krever små bokstaver
+
 - Støtte for gjesteinnmeldinger uten autentisering
 
-### Sikkerhet
+- ASP.NET Core Identity med MariaDB via Pomelo provider 8.0.2
 - CSRF-beskyttelse via AntiForgeryTokens
 - Passordhashing via ASP.NET Core Identity
-- Rollebasert autorisering
+- Rollebasert autorisering via [Authorize]-attributter
+- Claims-basert kobling mellom Identity og hoveddatabase via PersonId
 
 ### Valideringsregler
-- Geometrivalidering for Norge
-- GeoJSON-formatvalidering
+- Geometrivalidering:
+  - Koordinater innenfor Norge
+  - Gyldig GeoJSON format og type
+  - Komplette koordinatsett
+
 - Innmeldingsvalidering:
   - Tittel (maks 100 tegn)
-  - Påkrevd beskrivelse
-  - Status- og prioritetsvalidering
+  - Beskrivelse (påkrevd)
+  - Status- og prioritetsvalidering mot gyldige enum-verdier
   - E-postformatvalidering
+
+### Validering og Feilhåndtering
+- ModelState-validering i controllers
+- Forretningsregelvalidering i Logic-laget
+- Database constraints via MariaDB
+- Custom exceptions for forretningsregler
+
+---
+## Pågående Utvikling
+####Følgende områder er under aktiv utvikling:
+- Implementasjon av omfattende teststrategi
+- XML-dokumentasjon på metoder og klasser
+- Utvidet logging og feilhåndtering
+
+---
+## Feilsøking
+Ved problemer:
+- Sjekk at Docker container på database-VM kjører
+- Kontakt prosjektgruppe for databaseproblemer og support
