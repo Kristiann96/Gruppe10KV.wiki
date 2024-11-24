@@ -1,16 +1,22 @@
 Velkommen til Gruppe 10's wiki for Kartverket innmeldingssystem! Dette er et webbasert system for innmelding og behandling av kartfeil for Kartverket. Her finner du detaljert dokumentasjon om systemets funksjonalitet, teknisk arkitektur og instruksjoner for oppsett.
 
-## Table of Contents
+## Innholdsfortegnelse
 1. [Systemfunksjonalitet](#systemfunksjonalitet)
 2. [Teknisk Arkitektur](#teknisk-arkitektur)
-3. [Brukerroller og Sikkerhet](#brukerroller-og-sikkerhet)
-4. [Utvikling og Oppsett](#utvikling-og-oppsett)
-5. [API og Integrasjoner](#api-og-integrasjoner)
-6. [Databasestruktur](#databasestruktur)
-7. [Prosjekthåndtering](#prosjekthåndtering)
+3. [Brukerroller og Tilgang](#brukerroller-og-tilgang)
+4. [Sikkerhet og Autentisering](#sikkerhet-og-autentisering)
+5. [Utvikling og Oppsett](#utvikling-og-oppsett)
+6. [Prosjektstruktur](#prosjektstruktur)
+6. [API og Integrasjoner](#api-og-integrasjoner)
+7. [Interne Endepunkter](#interne-endepunkter)
+8. [Databaseoppsett og Struktur](#databaseoppsett-og-struktur)
+9. [Prosjekthåndtering](#prosjekthåndtering)
+10. [Pågående Utvikling](#pågående-utvikling)
+11. [Feilsøking](#feilsøking)
 
 ---
-## Systemfunksjoner
+<br></br>
+## Systemfunksjonalitet
 
 ### Kjernefunksjoner for innmeldere
 - Registrering av kartfeil med presis geografisk markering
@@ -26,86 +32,50 @@ Velkommen til Gruppe 10's wiki for Kartverket innmeldingssystem! Dette er et web
 - Delegering av saker mellom saksbehandlere
 
 ---
-## Brukerroller og Tilgang
+<br></br>
+## Teknisk Arkitektur
 
-### Rollestruktur
-Systemet har to hovedroller implementert via ASP.NET Identity:
-- Innmelder (`UserRoles.Innmelder`)
-- Saksbehandler (`UserRoles.Saksbehandler`)
+### Teknologivalg
+#### Backend
+- ASP.NET Core 8.0 MVC
+- Dapper ORM for hovedfunksjonalitet
+- Entity Framework Core for identitetshåndtering
+- MariaDB på Azure VM
 
-### Innmelder
-Tilgang til:
-- Registrere nye kartfeil med geografisk markering
-- GPS-basert kartfeilregistrering
-- Se og oppdatere egne innmeldinger
-- Bidra med verifisering av andre innmeldinger
+#### Frontend
+- Razor Views
+- Leaflet.js for kartintegrasjon
+- jQuery 3.6.0
+- Custom CSS
 
-### Saksbehandler
-Tilgang til:
-- Full oversikt over alle innmeldinger
-- Kartvisning av innmeldte feil
-- Endre status og prioritet på saker
-- Tildele saker til andre saksbehandlere
+#### Infrastruktur
+- Docker containerisering
+- Azure VM for database
 
-### Gjestebruker (Uautentisert)
-Begrenset tilgang til:
-- Registrere nye kartfeil med geografisk markering
-- GPS-basert kartfeilregistrering
-
----
-## Design Patterns
+<br></br>
+### Design Patterns
 Prosjektet implementerer følgende arkitekturmønstre:
 
-### Hovedmønstre
+#### Hovedmønstre
 - **MVC Pattern**: Separasjon av Model-View-Controller
 - **Repository Pattern**: Abstraherer datapersistens
-(- **Service Layer Pattern**: Koordinerer forretningslogikk)
+- **Service Layer Pattern**: Koordinerer forretningslogikk
 - **Dependency Injection**: Løs kobling mellom komponenter
 
-### Navnekonvensjoner
+#### Navnekonvensjoner
 - Funksjon-først navngiving
 - Konsekvente suffikser:
  - Controllers: `[Funksjon]Controller`
  - ViewModels: `[Funksjon]ViewModel`
  - Views: Matcher controller-action navn
 
----
-## Teknisk Stack
+<br></br>
+### Systemarkitektur
 
-### Backend
-- ASP.NET Core 8.0 MVC
-- Dapper ORM for hovedfunksjonalitet
-- Entity Framework Core for identitetshåndtering
-- MariaDB på Azure VM
-
-### Frontend
-- Razor Views
-- Leaflet.js for kartintegrasjon
-- jQuery 3.6.0
-- Custom CSS
-
-### Infrastruktur
-- Docker containerisering
-- Azure VM for database
-
----
-## Kartintegrasjon
-Systemet benytter følgende karttjenester fra Kartverket:
-- Topografisk hovedkart (WMTS)
-- Kommunegrenser (WMS)
-
-Kartfunksjonalitet inkluderer:
-- Markering med polygon, linje og punkt
-- GPS-sporing for feltregistrering
-- Automatisk kommunedeteksjon via koordinater
-
----
-## Systemarkitektur
-
-### Komponentoversikt
+#### Komponentoversikt
 <img src="https://github.com/user-attachments/assets/e583596e-b4be-42c5-8a1e-d6b2df55a9aa" alt="komponentoversikt-bilde" width="600"/>
 
----
+<br></br>
 Prosjektet bruker en lagdelt arkitektur med klar separasjon av ansvarsområder:
 
 #### Models (Domenemodeller)
@@ -117,7 +87,7 @@ Prosjektet bruker en lagdelt arkitektur med klar separasjon av ansvarsområder:
 - **VurderingModel**: Modell for innmeldingsvalidering
 
 #### Interfaces Layer
-Kontrakter for repositories og tjenester, sikrer løs kobling mellom lag.
+ - Kontrakter for repositories og tjenester, sikrer løs kobling mellom lag.
 
 #### Logic Layer  
 - **EnumLogic**: Formatering/validering av enum-verdier
@@ -125,70 +95,45 @@ Kontrakter for repositories og tjenester, sikrer løs kobling mellom lag.
 - **KommuneAPILogic**: Integrasjon mot Kartverkets API
 
 #### Services
-- **InnmeldingService**:Koordinerer operasjoner mellom repositories og domenelogikk.
+- **InnmeldingService**: Koordinerer operasjoner mellom repositories og domenelogikk.
 - **AuthService**: Håndterer autentisering/autorisering
 
 ---
-## Databasestruktur - Hoveddatabase
+<br></br>
+## Brukerroller og Tilgang
 
-### person
- - Primærnøkkel: person_id (auto-increment)
- - Grunnleggende persondata (navn, telefon)
- 
-### innmelder/saksbehandler
- - Fremmednøkkel til person
- - Rollespesifikk informasjon
- 
-### innmelding
- - Knytter sammen innmelder/saksbehandler
- - Status- og prioritetshåndtering
- - Tidsstempling for sporbarhet
- 
-### geometri
- - GeoJSON-data for kartvisning
- - Koblet til innmelding via fremmednøkkel
- 
-### vurdering
- - Kvalitetssikring av innmeldinger
- - Type (bekreftelse/avkreftelse)
- - Kommentarfelt
+### Rollestruktur
+Systemet har to hovedroller implementert via ASP.NET Identity:
+- Innmelder (`UserRoles.Innmelder`)
+- Saksbehandler (`UserRoles.Saksbehandler`)
 
-### Implementasjonsdetaljer
-- Dapper 2.1.35 med Repository pattern
-- MySqlConnector 2.3.7 for databasetilkobling
-- Kjører på Azure VM
+### Tilgangsnivåer
 
-### Identitetsdatabase (EF Core 8.0.10)
-ASP.NET Identity-skjema med custom tabellnavn:
-- Users - brukerkontoer
-- Roles - innmelder/saksbehandler
-- UserRoles - rolle-tilknytninger  
-- UserClaims - PersonId-claims
+#### Innmelder
+- Registrere nye kartfeil med geografisk markering
+- GPS-basert kartfeilregistrering
+- Se og oppdatere egne innmeldinger
+- Bidra med verifisering av andre innmeldinger
+
+#### Saksbehandler
+- Full oversikt over alle innmeldinger
+- Kartvisning av innmeldte feil
+- Endre status og prioritet på saker
+- Tildele saker til andre saksbehandlere
+
+#### Gjestebruker (Uautentisert)
+- Registrere nye kartfeil med geografisk markering
+- GPS-basert kartfeilregistrering
 
 ---
-### Databaseoppsett
-
-#### Hoveddatabase (Dapper)
-Krever tilgang til MariaDB instans:
-- Kontakt prosjektgruppe for SSH-nøkkel
-- Konfigurer connection string i appsettings.json
-- Databasen er live
-
-#### Identity Database (Entity Framework)
-Krever følgende oppsett:
-- Konfigurer connection string i appsettings.json
-- Kjør EF migrasjoner med: dotnet ef database update
-
----
-## Autentisering/Autorisering
-
+<br></br>
+## Sikkerhet og Autentisering
 #### Autentisering
 - ASP.NET Core Identity med MariaDB via Pomelo provider 8.0.2
 - Cookie-basert pålogging
-- Passordkrav:
- - Minimum 6 tegn
- - Krever tall 
- - Krever små bokstaver
+- CSRF-beskyttelse via AntiForgeryTokens
+- Passordhashing via Identity
+- Claims-basert kobling mellom Identity og hoveddatabase via PersonId
 
 #### Autorisering
 - Rollebasert via [Authorize]-attributter
@@ -196,9 +141,7 @@ Krever følgende oppsett:
 - PersonId claim kobler mot hoveddatabase
 - Støtter gjesteinnmeldinger uten autentisering
 
-#### Sikkerhet
-- CSRF-beskyttelse via AntiForgeryTokens
-- Passordhashing via Identity
+#### Validering
 - Geometrivalidering:
   - Koordinater innenfor Norge
   - Gyldig GeoJSON format og type
@@ -209,9 +152,20 @@ Krever følgende oppsett:
   - Status og prioritet mot gyldige enum-verdier
   - E-post format for gjesteinnmeldinger
 
----
-## Oppsett og Installasjon
+#### Passordkrav:
+ - Minimum 6 tegn
+ - Krever tall 
+ - Krever små bokstaver
 
+#### Validering og Feilhåndtering
+- ModelState-validering i controllers
+- Forretningsregelvalidering i Logic-laget
+- Database constraints via MariaDB
+- Custom exceptions for forretningsregler
+
+---
+<br></br>
+## Utvikling og Oppsett
 ### Forutsetninger
 - .NET 8.0 SDK
 - Docker Desktop
@@ -224,7 +178,14 @@ Prosjektet kan utvikles i:
 - Visual Studio 2022
 - JetBrains Rider
 
-### Docker-konfigurasjon
+### Installasjonstrinn
+1. Klon repositoriet
+2. Konfigurer connection strings i appsettings.json
+3. Kjør EF migrasjoner for identity database
+4. Start Docker container
+5. Bygg og kjør applikasjonen
+
+#### Docker-konfigurasjon
 Prosjektet bruker Docker Compose for enkel oppstart:
 
 ```
@@ -236,26 +197,13 @@ services:
       dockerfile: Gruppe10KVprototype/Dockerfile
 ```
 
-### Installasjonstrinn
-1. Klon repositoriet
-2. Konfigurer connection strings i appsettings.json
-3. Kjør EF migrasjoner for identity database
-4. Start Docker container
-5. Bygg og kjør applikasjonen
-
-### Mergeprosess
-1. Opprett feature branch fra main
-2. Commit endringer med beskrivende meldinger
-3. Push branch og opprett Pull Request
-4. Gjennomfør code review
-5. Merge til main etter godkjenning
-
-### Miljøvariabler
+#### Miljøvariabler
 Følgende variabler må konfigureres i appsettings.json:
 - MariaDbConnection_kartverket: Connection string til hoveddatabase
 - MariaDbConnection_login_server: Connection string til identity database
 
 ---
+<br></br>
 ## Prosjektstruktur
 ### Hovedapplikasjon (Gruppe10KVprototype)
 
@@ -280,27 +228,31 @@ Følgende variabler må konfigureres i appsettings.json:
 - **Services**: Applikasjonstjenester
 
 ---
-## Branching og Versjonskontroll
+<br></br>
+## API og Integrasjoner
+### Kartintegrasjon
+Systemet benytter følgende karttjenester fra Kartverket:
+- Topografisk hovedkart (WMTS)
+- Kommunegrenser (WMS)
 
-### GitHub Flow
-- main branch holdes deployable
-- Feature branches: [brukernavn]/[feature-beskrivelse]
-- Pull Request kreves for all kode
-- Code review fra 1-2 teammedlemmer
+#### Kartfunksjonalitet 
+- Markering med polygon, linje og punkt
+- GPS-sporing for feltregistrering
+- Automatisk kommunedeteksjon via koordinater
 
-## API-integrasjoner
-#### Kartverket Karttjenester
-- **WMS-tjeneste**:
+### Kartverket Karttjenester
+#### WMS-tjeneste
  - Kommunegrenser (wms.geonorge.no/skwms1/wms.adm_enheter2)
  - Brukes for administrativ inndeling
-- **WMTS-tjeneste**:
+
+#### WMTS-tjeneste
  - Topografisk kart (cache.kartverket.no/v1/wmts/1.0.0/topo/)
  - Hovedkartlag i applikasjonen
 
 ---
+<br></br>
 ## Interne Endepunkter
-
-#### Innmelder
+### Innmelder
 - Kartfeilregistrering
  - GET/POST: /KartfeilMarkering
  - GET/POST: /KartfeilSkjema
@@ -308,49 +260,86 @@ Følgende variabler må konfigureres i appsettings.json:
  - GET: /MineInnmeldinger
  - GET/POST: /OppdatereInnmelding
 
-#### Saksbehandler
+### Saksbehandler
 - Saksbehandling
  - GET/POST: /BehandleInnmeldingSaksB
  - GET: /KartvisningAlleInnmeldingerSaksB
  - GET: /OversiktAlleInnmeldingerSaksB
 
+---
+<br></br>
+## Databaseoppsett og Struktur
+
+### Oppsett
+#### Hoveddatabase (Dapper)
+Krever tilgang til MariaDB instans:
+- Kontakt prosjektgruppe for SSH-nøkkel
+- Konfigurer connection string i appsettings.json
+- Databasen er live
+
+<br></br>
+#### Identity Database (Entity Framework)
+Krever følgende oppsett:
+- Konfigurer connection string i appsettings.json
+- Kjør EF migrasjoner med: dotnet ef database update
+
+<br></br>
+### Struktur - Hoveddatabase
+#### person
+ - Primærnøkkel: person_id (auto-increment)
+ - Grunnleggende persondata (navn, telefon)
+ 
+#### innmelder/saksbehandler
+ - Fremmednøkkel til person
+ - Rollespesifikk informasjon
+ 
+#### innmelding
+ - Knytter sammen innmelder/saksbehandler
+ - Status- og prioritetshåndtering
+ - Tidsstempling for sporbarhet
+ 
+#### geometri
+ - GeoJSON-data for kartvisning
+ - Koblet til innmelding via fremmednøkkel
+ 
+#### vurdering
+ - Kvalitetssikring av innmeldinger
+ - Type (bekreftelse/avkreftelse)
+ - Kommentarfelt
+
+#### Implementasjonsdetaljer
+- Dapper 2.1.35 med Repository pattern
+- MySqlConnector 2.3.7 for databasetilkobling
+- Kjører på Azure VM
+
+<br></br>
+### Struktur - Identitetsdatabase (EF Core 8.0.10)
+ASP.NET Identity-skjema med custom tabellnavn:
+- Users - brukerkontoer
+- Roles - innmelder/saksbehandler
+- UserRoles - rolle-tilknytninger  
+- UserClaims - PersonId-claims
 
 ---
-## Sikkerhet og Autentisering
+<br></br>
+## Prosjekthåndtering
 
-- To brukerroller: Innmelder og Saksbehandler
-- Passordkrav for bruker:
- - Minimum 6 tegn
- - Krever tall 
- - Krever små bokstaver
+### Branching og Versjonskontroll
+#### GitHub Flow
+- main branch holdes deployable
+- Feature branches: [brukernavn]/[feature-beskrivelse]
+- Pull Request kreves for all kode
+- Code review fra 1-2 teammedlemmer
 
-- Støtte for gjesteinnmeldinger uten autentisering
-
-- ASP.NET Core Identity med MariaDB via Pomelo provider 8.0.2
-- CSRF-beskyttelse via AntiForgeryTokens
-- Passordhashing via ASP.NET Core Identity
-- Rollebasert autorisering via [Authorize]-attributter
-- Claims-basert kobling mellom Identity og hoveddatabase via PersonId
-
-### Valideringsregler
-- Geometrivalidering:
-  - Koordinater innenfor Norge
-  - Gyldig GeoJSON format og type
-  - Komplette koordinatsett
-
-- Innmeldingsvalidering:
-  - Tittel (maks 100 tegn)
-  - Beskrivelse (påkrevd)
-  - Status- og prioritetsvalidering mot gyldige enum-verdier
-  - E-postformatvalidering
-
-### Validering og Feilhåndtering
-- ModelState-validering i controllers
-- Forretningsregelvalidering i Logic-laget
-- Database constraints via MariaDB
-- Custom exceptions for forretningsregler
+#### Mergeprosess
+1. Opprett feature branch fra main
+2. Commit endringer med beskrivende meldinger
+3. Push branch og opprett Pull Request
+4. Gjennomfør code review
+5. Merge til main etter godkjenning
 
 ---
+<br></br>
 ## Pågående Utvikling
 #### Følgende områder er under aktiv utvikling:
 - Implementasjon av omfattende teststrategi
@@ -358,6 +347,7 @@ Følgende variabler må konfigureres i appsettings.json:
 - Utvidet logging og feilhåndtering
 
 ---
+<br></br>
 ## Feilsøking
 Ved problemer:
 - Sjekk at Docker container på database-VM kjører
