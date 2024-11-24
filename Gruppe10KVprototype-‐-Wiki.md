@@ -343,7 +343,7 @@ Følgende variabler må konfigureres i appsettings.json:
 
 ---
 ## Pågående Utvikling
-####Følgende områder er under aktiv utvikling:
+#### Følgende områder er under aktiv utvikling:
 - Implementasjon av omfattende teststrategi
 - XML-dokumentasjon på metoder og klasser
 - Utvidet logging og feilhåndtering
