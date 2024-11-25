@@ -284,7 +284,7 @@ Krever tilgang til MariaDB instans:
 - Konfigurer connection string i appsettings.json
 - Databasen er live
 
-vm KVG10H24 for dapper:
+VM KVG10H24 for Dapper:
 
 <img src="https://github.com/user-attachments/assets/b6ca7b6c-2ffb-4e89-8d70-8ad2866386e5" alt="vmDapper" width="600"/>
 
@@ -294,7 +294,7 @@ Krever følgende oppsett:
 - Konfigurer connection string i appsettings.json
 - Kjør EF migrasjoner med: dotnet ef database update
 
-vm KartverketInnLoggingVM for entity framework/identity:
+VM KartverketInnLoggingVM for Entity Framework/Identity:
 
 <img src="https://github.com/user-attachments/assets/bcfeb5cf-0b38-4b2b-8229-1cb396eb4b29" alt="vmDapper" width="600"/>
 
