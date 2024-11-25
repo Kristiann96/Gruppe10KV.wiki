@@ -13,6 +13,7 @@ Velkommen til Gruppe 10's wiki for Kartverket innmeldingssystem! Dette er et web
 9. [Prosjekthåndtering](#prosjekthåndtering)
 10. [Pågående Utvikling](#pågående-utvikling)
 11. [Feilsøking](#feilsøking)
+12. [Dokumentasjon av Database](#dokumentasjon-av-database)
 
 ---
 <br></br>
@@ -277,12 +278,25 @@ Krever tilgang til MariaDB instans:
 - Konfigurer connection string i appsettings.json
 - Databasen er live
 
+vm KVG10H24 for dapper:
+
+<img src="https://github.com/user-attachments/assets/b6ca7b6c-2ffb-4e89-8d70-8ad2866386e5" alt="vmDapper" width="600"/>
+
 <br></br>
 #### Identity Database (Entity Framework)
 Krever følgende oppsett:
 - Konfigurer connection string i appsettings.json
 - Kjør EF migrasjoner med: dotnet ef database update
 
+vm KartverketInnLoggingVM for entity framework/identity:
+
+<img src="https://github.com/user-attachments/assets/bcfeb5cf-0b38-4b2b-8229-1cb396eb4b29" alt="vmDapper" width="600"/>
+
+---
+
+Fullstendig [Dokumentasjon av Database](#dokumentasjon-av-database) med bilder ligger nederst på denne wiki siden.
+
+---
 <br></br>
 ### Struktur - Hoveddatabase
 #### person
@@ -352,3 +366,55 @@ ASP.NET Identity-skjema med custom tabellnavn:
 Ved problemer:
 - Sjekk at Docker container på database-VM kjører
 - Kontakt prosjektgruppe for databaseproblemer og support
+
+---
+<br></br>
+## Dokumentasjon av Database
+
+### VM KVG10H24 for Dapper:
+<img src="https://github.com/user-attachments/assets/d58e9b27-e927-42b3-87a3-4a24c7f7fc38" alt="" width="600" />
+
+
+<br></br>
+### VM KartverketInnLoggingVM Entity Framework/Identity:
+<img src="https://github.com/user-attachments/assets/32f9657f-a8a8-4f9c-ad0e-52ae5c2db60b" alt="" width="600" />
+
+
+<br></br>
+### VM KVG10H24 for Dapper:
+<img src="https://github.com/user-attachments/assets/b7a5bcc5-1e9e-4ee5-9d62-1963993c0b49" alt="" width="600" />
+
+
+<br></br>
+### VM KartverketInnLoggingVM for Identity:
+<img src="https://github.com/user-attachments/assets/5115f96c-0dbb-4c82-b302-430a81dc2581" alt="" width="600" />
+
+
+<br></br>
+### Docker på VM KVG10H24 for Dapper:
+<img src="https://github.com/user-attachments/assets/633485f0-4c0f-4cb5-8732-8182b6cbb7fb" alt="" width="600" />
+
+
+<br></br>
+### Docker på VM KartverketInnLoggingVM for Identity:
+<img src="https://github.com/user-attachments/assets/7b18cdf7-d7f4-4389-9771-6416d55c5777" alt="" width="600" />
+
+
+<br></br>
+### Kjørende container på VM KVG10H24 for Dapper:
+<img src="https://github.com/user-attachments/assets/c85364d1-7166-4102-aecf-c560bc2ebdf8" alt="" width="600" />
+
+
+<br></br>
+### Kjørende container på VM KartverketInnLoggingVM for Identity:
+<img src="https://github.com/user-attachments/assets/f678fe5e-690d-4321-ba83-4c936f7be6b5" alt="" width="600" />
+
+
+<br></br>
+### VM KVG10H24 for Dapper med vist MariaDB og database:
+<img src="https://github.com/user-attachments/assets/9b864f5e-4b98-4c56-a6ad-df0e1ae5a8e5" alt="" width="600" />
+
+
+<br></br>
+### VM KartverketInnLoggingVM for Dapper med vist MariaBD og database:
+<img src="https://github.com/user-attachments/assets/695a8631-d090-45b9-b694-d96ffaa9c5c3" alt="" width="600" />
