@@ -367,7 +367,7 @@ ASP.NET Identity-skjema med custom tabellnavn:
 - Utvidet logging og feilhåndtering
 
 - Mulighet for å melde inn en feil, deretter registrere bruker og få vist frem tidligere innmeldt sak i "Mine innmeldinger". For øyeblikket kan innmelder kun få opp registrerte innmeldinger på "Mine innmeldinger" dersom de allerede er innlogget og deretter melder inn en feil.
-- Få "Status" drop-down på saksbehandler's behandling av innmeldinger side til å vise riktig status når skjema oppdateres. Per nå blir status oppdatert riktig, men vises ikke som endret i selve behandlingsskjema til saksbehandler.
+- Drop-down på saksbehandler's behandle innmeldingsside, fungerer ikke optimalt. Verdi på selve innmeldingen oppdateres, men drop-down blir ikke alltid endret i selve behandlingsskjema til saksbehandler etter å ha trykket "Lagre endringer".
 - "Velg innmeldertype" er i utvikling og har foreløpig en aktiv feilmelding på plass inntil videre.
 
 ---
