@@ -272,6 +272,11 @@ Systemet benytter følgende karttjenester fra Kartverket:
 <br></br>
 ## Databaseoppsett og Struktur
 
+#### Sikring av db informasjon
+- Applikasjonen bruker per nå en eksponert secrets.json for database informasjon
+- Databasene som er brukt er kun for development og testing
+- Ved deplyering er det lagt tilrette for at man endrer db informasjon og legger til *.secrets.json i .gitignore
+
 ### Oppsett
 #### Hoveddatabase (Dapper)
 Krever tilgang til MariaDB instans:
@@ -371,10 +376,6 @@ Ved problemer:
 ---
 <br></br>
 ## Dokumentasjon av Database
-#### Sikring av db informasjon
-- Applikasjonen bruker per nå en eksponert secrets.json for database informasjon
-- Databasene som er brukt er kun for development og testing
-- Ved deplyering er det lagt tilrette for at man endrer db informasjon og legger til *.secrets.json i .gitignore
 
 ### VM KVG10H24 for Dapper:
 <img src="https://github.com/user-attachments/assets/d58e9b27-e927-42b3-87a3-4a24c7f7fc38" alt="" width="600" />
