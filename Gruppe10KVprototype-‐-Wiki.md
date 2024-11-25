@@ -272,10 +272,10 @@ Systemet benytter følgende karttjenester fra Kartverket:
 <br></br>
 ## Databaseoppsett og Struktur
 
-#### Sikring av db informasjon
-- Applikasjonen bruker per nå en eksponert secrets.json for database informasjon
-- Databasene som er brukt er kun for development og testing
-- Ved deplyering er det lagt tilrette for at man endrer db informasjon og legger til *.secrets.json i .gitignore
+### Sikring av database informasjon
+- Applikasjonen bruker for øyeblikket en eksponert secrets.json-fil for lagring av databaseinformasjon
+- Databasene som brukes i prosjektet er bare ment for utvikling og testing
+- Ved produksjonssetting er det lagt til rette for at databaseinformasjonen kan oppdateres, og at *.secrets.json inkluderes i .gitignore for å hindre utilsiktet eksponering.
 
 ### Oppsett
 #### Hoveddatabase (Dapper)
